@@ -1,0 +1,57 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: leads
+    // Document ID: auto-generated
+    // Fields:
+    //   - name: string (required, max 100 chars) - Full name
+    //   - phone: string (required, max 20 chars) - Phone number
+    //   - service: string (required, max 100 chars) - Service requested
+    //   - createdAt: timestamp (required) - Creation time
+    //
+    // ===============================================================
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.email == "tan@oneworld.com.vn" && request.auth.token.email_verified == true;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function validStringLength(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+        request.resource.data[field].size() >= minLen &&
+        request.resource.data[field].size() <= maxLen;
+    }
+
+    function isValidLead() {
+      return hasOnlyAllowedFields(['name', 'phone', 'service', 'createdAt']) &&
+             hasRequiredFields(['name', 'phone', 'service', 'createdAt']) &&
+             validStringLength('name', 2, 100) &&
+             validStringLength('phone', 8, 20) &&
+             validStringLength('service', 2, 100) &&
+             request.resource.data.createdAt is timestamp;
+    }
+
+    match /leads/{leadId} {
+      // Anyone can submit a lead (public form)
+      allow create: if isValidLead();
+      // Only admins can read, update, or delete leads
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}
