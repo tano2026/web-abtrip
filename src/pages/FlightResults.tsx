@@ -47,7 +47,7 @@ export default function FlightResults() {
         setFlights([
           {
             airline: 'Vietnam Airlines',
-            logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Vietnam_Airlines_logo.svg/1200px-Vietnam_Airlines_logo.svg.png',
+            logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Vietnam_Airlines_logo_2015.svg/1024px-Vietnam_Airlines_logo_2015.svg.png',
             flightNo: 'VN 11',
             depTime: '23:15',
             arrTime: '06:45 (+1)',

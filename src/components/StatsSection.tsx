@@ -1,32 +1,31 @@
 import { motion } from 'motion/react';
-import { Users, Plane, Award, Globe } from 'lucide-react';
 
 const stats = [
-  { label: 'Khách hàng tin tưởng', value: '50,000+', icon: Users, color: 'text-blue-600' },
-  { label: 'Chuyến bay mỗi năm', value: '120,000+', icon: Plane, color: 'text-orange-600' },
-  { label: 'Đối tác hàng không', value: '300+', icon: Globe, color: 'text-emerald-600' },
-  { label: 'Năm kinh nghiệm', value: '10+', icon: Award, color: 'text-purple-600' },
+  { label: "Khách hàng tin tưởng", value: "50,000+", suffix: "" },
+  { label: "Tỷ lệ Visa thành công", value: "98.5", suffix: "%" },
+  { label: "Năm kinh nghiệm", value: "10", suffix: "+" },
+  { label: "Đối tác hàng không", value: "500", suffix: "+" }
 ];
 
 export default function StatsSection() {
   return (
-    <section className="py-16 bg-white border-y border-gray-100">
+    <section className="py-20 bg-abtrip-blue text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-          {stats.map((stat, index) => (
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 text-center">
+          {stats.map((stat, i) => (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              key={i}
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="flex flex-col items-center text-center group"
+              transition={{ delay: i * 0.1 }}
             >
-              <div className={`p-4 rounded-2xl bg-gray-50 mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                <stat.icon className={`w-8 h-8 ${stat.color}`} />
+              <div className="text-4xl md:text-5xl font-black text-abtrip-orange mb-2">
+                {stat.value}{stat.suffix}
               </div>
-              <div className="text-3xl font-bold text-gray-900 mb-1 font-mono">{stat.value}</div>
-              <div className="text-sm text-gray-500 font-medium uppercase tracking-wider">{stat.label}</div>
+              <div className="text-sm font-bold text-blue-100 uppercase tracking-widest opacity-70">
+                {stat.label}
+              </div>
             </motion.div>
           ))}
         </div>

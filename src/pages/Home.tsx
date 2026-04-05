@@ -1,10 +1,13 @@
 import { useNavigate } from 'react-router-dom';
-import HeroSearch from '../components/HeroSearch';
-import ValueProps from '../components/ValueProps';
-import HotTrendSection from '../components/HotTrendSection';
-import ServiceShowcase from '../components/ServiceShowcase';
 import { motion } from 'motion/react';
 import { ArrowRight, Star } from 'lucide-react';
+import Hero from '../components/Hero';
+import HeroSearch from '../components/HeroSearch';
+import PartnerTrust from '../components/PartnerTrust';
+import HotTrendSection from '../components/HotTrendSection';
+import ValueProps from '../components/ValueProps';
+import ExpertCards from '../components/ExpertCards';
+import SEO from '../components/SEO';
 import { destinations } from '../data/destinations';
 
 export default function Home() {
@@ -12,7 +15,15 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
+      <SEO 
+        title="Trang chủ | Hệ sinh thái Hàng không & Di trú chuyên nghiệp"
+        description="Chào mừng bạn đến với ABTRIP - Cửa ngõ an toàn cho mọi hành trình toàn cầu. Đặt vé máy bay, tư vấn Visa và eSIM quốc tế."
+      />
+      <Hero />
       <HeroSearch />
+      
+      {/* New Professional Trust Section */}
+      <PartnerTrust />
 
       {/* Popular Destinations Section */}
       <section className="py-24 bg-white">
@@ -84,8 +95,10 @@ export default function Home() {
       {/* Value Proposition Section */}
       <ValueProps />
 
-      {/* Service Showcase - The Experts */}
-      <ServiceShowcase />
+      {/* Expert Personas - The Human Heart of ABTRIP */}
+      <ExpertCards />
+
+      {/* CTA Section */}
       <section className="py-24 bg-abtrip-blue relative overflow-hidden">
         <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

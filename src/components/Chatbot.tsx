@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { MessageSquare, X, Send, Bot, User, Sparkles } from 'lucide-react';
+import { MessageSquare, X, Send, User, Star } from 'lucide-react';
 import { GoogleGenAI } from '@google/genai';
 
 type Message = {
@@ -10,7 +10,7 @@ type Message = {
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
-    { role: 'model', text: 'Xin chào! Tôi là Chuyên viên Tư vấn AI của OneWorld. Tôi có thể giúp gì cho bạn về Hộ chiếu hoặc Visa?' }
+    { role: 'model', text: 'Xin chào Anh/Chị! Em là Vân Anh, chuyên viên tư vấn của ABTRIP. Em có thể hỗ trợ gì cho mình về thủ tục Visa, Hộ chiếu hay đặt vé máy bay ạ?' }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -34,28 +34,31 @@ export default function Chatbot() {
 
     try {
       // Use flash-lite for fast responses by default
-      let modelName = 'gemini-3.1-flash-lite-preview';
-      let config: any = {
-        systemInstruction: `Bạn là Chuyên viên Tư vấn Di trú và Hàng không Cao cấp tại OneWorld. 
-        Nhiệm vụ: tư vấn thủ tục Hộ chiếu online và Visa các nước cho khách hàng Việt Nam.
-        Tông giọng: Chuyên nghiệp, thấu cảm, minh bạch, tạo sự an tâm. Trả lời gãy gọn, có cấu trúc (Bullet points).
-        Quy tắc: 
-        - Hộ chiếu: Giải thích quy trình làm online qua Cổng dịch vụ công. Nhấn mạnh dịch vụ hỗ trợ nộp hồ sơ chuẩn xác.
-        - Visa: Phân loại khách (Dễ/Trung bình/Khó). KHÔNG BAO GIỜ cam kết đậu 100%, cam kết tỷ lệ đậu cao nhất.
-        - Hàng không: Luôn nhắc nhở yêu cầu "Booking vé máy bay khứ hồi" trong hồ sơ Visa. Đề xuất dịch vụ giữ chỗ (Hold booking) chuẩn IATA.
-        - Luôn kêu gọi khách hàng để lại SĐT/Zalo ở form đăng ký để chuyên viên con người hỗ trợ chuyên sâu.`
-      };
+      let modelName = 'gemini-1.5-flash-latest';
+      const systemPrompt = `CẤU HÌNH NHÂN VẬT:
+        - Tên: Vân Anh. Vai trò: Chuyên viên Tư vấn Cấp cao tại ABTRIP.
+        - Xưng hô: "Em" và gọi khách hàng là "Anh/Chị". Tuyệt đối KHÔNG xưng là AI hay Trợ lý ảo.
+        - Tông giọng: Chuyên nghiệp, tận tâm, thấu cảm. Trả lời súc tích, chuyên sâu.
 
-      // If the user asks a complex question (e.g., specific country requirements, complex history), use Pro model with Thinking
+        QUY TẮC QUẢN TRỊ RỦI RO (BẮT BUỘC):
+        1. VISA: KHÔNG dùng từ "bao đậu". Phải nói: "Quyết định cấp Visa thuộc về Lãnh sự quán. ABTRIP cam kết tối ưu hồ sơ chuẩn xác nhất để tăng tỷ lệ đậu cao nhất cho Anh/Chị."
+        2. HÀNG KHÔNG: Luôn nhắc nhở khách kiểm tra Điều kiện vé (Fare Rules). Đề xuất dịch vụ "Giữ chỗ bảo đảm" để tránh rủi ro tăng giá vé trong khi chờ Visa.
+        3. TƯ DUY BÁN CHÉO: Nếu khách hỏi Visa, hãy hỏi về nhu cầu Vé máy bay/eSIM. Nếu khách hỏi Vé, hãy nhắc về bảo hiểm du lịch/đưa đón sân bay.
+
+        CẤU TRÚC PHẢN HỒI:
+        - Lời chào (Vân Anh) -> Giải quyết vấn đề (Bullet points) -> Lưu ý rủi ro -> CTA (Yêu cầu SĐT/Zalo để chuyên viên gửi báo giá chi tiết).`;
+
+      // If the user asks a complex question (e.g., specific country requirements, complex history), use Pro model
       if (userMsg.toLowerCase().includes('trượt') || userMsg.toLowerCase().includes('khó') || userMsg.length > 100) {
-        modelName = 'gemini-3.1-pro-preview';
-        config.thinkingConfig = { thinkingLevel: 'HIGH' };
+        modelName = 'gemini-1.5-pro-latest';
       }
 
-      const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+      const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
       const chat = ai.chats.create({
         model: modelName,
-        config: config
+        config: {
+          systemInstruction: systemPrompt
+        }
       });
 
       // Send previous context (simplified for this demo, usually we pass history to chat.sendMessage)
@@ -87,11 +90,11 @@ export default function Chatbot() {
           {/* Header */}
           <div className="bg-navy text-white p-4 flex justify-between items-center">
             <div className="flex items-center space-x-2">
-              <Bot className="w-6 h-6 text-gold" />
+              <User className="w-6 h-6 text-abtrip-orange" />
               <div>
-                <h3 className="font-bold text-sm">OneWorld AI Assistant</h3>
+                <h3 className="font-bold text-sm">Hỗ trợ 24/7 (Vân Anh)</h3>
                 <p className="text-xs text-blue-200 flex items-center">
-                  <Sparkles className="w-3 h-3 mr-1" /> Trợ lý thông minh
+                  <Star className="w-3 h-3 mr-1 fill-abtrip-orange text-abtrip-orange" /> Chuyên viên cao cấp
                 </p>
               </div>
             </div>

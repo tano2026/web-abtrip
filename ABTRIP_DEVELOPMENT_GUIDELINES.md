@@ -38,8 +38,9 @@ ABTRIP là hệ sinh thái Du lịch & Hàng không toàn diện.
 
 ## 4. TIÊU CHUẨN KỸ THUẬT (TECHNICAL STANDARDS)
 - **Security:** Tuân thủ nghiêm ngặt Firebase Security Rules. Mọi lỗi Firestore phải được bắt và xử lý qua `handleFirestoreError` (JSON format).
-- **UI/UX:**
-    - **Thị hiếu Việt:** Màu sắc tin cậy (Blue/Orange), hiển thị ngày Âm lịch, tối ưu thao tác trên di động.
+- **UI/UX & GEO Optimization:**
+    - **Thị hiếu & Vùng miền:** Màu sắc tin cậy (Blue/Orange), hiển thị ngày Âm lịch, tối ưu thao tác trên di động.
+    - **GEO-Personalization:** Tự động nhận diện vị trí khách hàng để gợi ý Sân bay gần nhất, hiển thị giá vé theo đơn vị tiền tệ địa phương và đề xuất các tour/eSIM phù hợp với điểm xuất phát của khách.
     - **Tính năng:** Luôn có các nút CTA rõ ràng, lôi cuốn (VD: "Đặc quyền Hội viên Gold").
 - **Code Quality:** TypeScript, Tailwind CSS, cấu trúc thư mục rõ ràng.
 

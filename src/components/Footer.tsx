@@ -10,11 +10,18 @@ export default function Footer() {
           <div>
             <h4 className="text-white font-bold mb-8 uppercase tracking-widest text-xs">Về chúng tôi</h4>
             <ul className="space-y-4 text-sm">
-              {['Giới thiệu', 'Điều khoản sử dụng', 'Chính sách bảo mật', 'Tin tức', 'Khuyến mãi', 'Liên hệ'].map((item) => (
-                <li key={item}>
-                  <Link to="/" className="hover:text-abtrip-orange transition-colors flex items-center group">
+              {[
+                { label: 'Giới thiệu', path: '/ve-chung-toi' },
+                { label: 'Điều khoản sử dụng', path: '/dieu-khoan-su-dung' },
+                { label: 'Chính sách bảo mật', path: '/chinh-sach-bao-mat' },
+                { label: 'Tin tức', path: '/blog' },
+                { label: 'Khuyến mãi', path: '/' },
+                { label: 'Liên hệ', path: '/' }
+              ].map((item) => (
+                <li key={item.label}>
+                  <Link to={item.path} className="hover:text-abtrip-orange transition-colors flex items-center group">
                     <ArrowRight className="w-3 h-3 mr-2 opacity-0 -ml-5 group-hover:opacity-100 group-hover:ml-0 transition-all" />
-                    {item}
+                    {item.label}
                   </Link>
                 </li>
               ))}
@@ -76,23 +83,39 @@ export default function Footer() {
                 type="email" 
                 placeholder="Email của bạn..." 
                 className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-abtrip-orange transition-colors"
-              />
+               />
               <button className="absolute right-2 top-2 bottom-2 bg-abtrip-orange hover:bg-orange-600 text-white px-4 rounded-lg text-xs font-bold transition-all">
                 GỬI
               </button>
             </div>
             <div className="mt-10 flex items-center gap-4">
-              <img 
-                src="https://abtrip.vn/Content/images/da-thong-bao-bo-cong-thuong.png" 
-                alt="Bộ Công Thương" 
-                className="h-12 opacity-80 hover:opacity-100 transition-opacity"
-                referrerPolicy="no-referrer"
-              />
+              <a 
+                href="http://online.gov.vn/Home/WebDetails/98271?AspxAutoDetectCookieSupport=1" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="block"
+              >
+                <img 
+                  src="http://online.gov.vn/Content/Images/sct_tmdt.png" 
+                  alt="Đã thông báo Bộ Công Thương" 
+                  className="h-12 opacity-90 hover:opacity-100 transition-opacity"
+                />
+              </a>
               <div className="flex gap-2">
-                <a href="#" className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-blue-600 transition-colors">
+                <a 
+                  href="https://www.facebook.com/Abtrip" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-blue-600 transition-colors"
+                >
                   <Facebook className="w-5 h-5 fill-current" />
                 </a>
-                <a href="#" className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-red-600 transition-colors">
+                <a 
+                  href="https://www.youtube.com/@abtripvn" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-red-600 transition-colors"
+                >
                   <Youtube className="w-5 h-5 fill-current" />
                 </a>
               </div>
@@ -113,7 +136,7 @@ export default function Footer() {
           </div>
           
           <div className="flex items-center gap-6">
-            <img src="https://www.dmca.com/img/dmca-badge-w200-5x1-06.png?ID=8e0e4b2d-9e4b-4e4b-8e4b-8e4b8e4b8e4b" alt="DMCA" className="h-5 opacity-30 grayscale hover:opacity-100 hover:grayscale-0 transition-all" />
+            <img src="https://images.dmca.com/Badges/dmca-badge-w150-5x1-07.png?ID=8e0e4b2d-9e4b" alt="DMCA.com Protection Status" className="h-6 opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all" />
             <div className="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
               <ShieldCheck className="w-4 h-4 text-abtrip-blue" />
               <span className="text-[8px] font-bold uppercase tracking-widest text-white">IATA Accredited</span>

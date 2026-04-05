@@ -1,60 +1,86 @@
-import { ArrowRight, CheckCircle2, ShieldCheck, Clock } from 'lucide-react';
+import { motion } from 'motion/react';
+import { ArrowRight, ShieldCheck, CheckCircle2, Star, Clock } from 'lucide-react';
 
 export default function Hero() {
   return (
-    <section className="relative bg-navy text-white overflow-hidden">
-      <div className="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&q=80')] bg-cover bg-center" />
-      <div className="absolute inset-0 bg-gradient-to-b from-navy/80 to-navy" />
-      
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
-        <div className="text-center max-w-3xl mx-auto">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
-            Hộ Chiếu Trao Tay - <span className="text-gold">Visa Bao Đậu</span>.<br />
-            Khởi đầu hành trình ngay hôm nay.
-          </h1>
-          <p className="text-lg md:text-xl text-gray-300 mb-10 leading-relaxed">
-            Dịch vụ chuyên nghiệp, thủ tục tinh gọn, tiết kiệm 80% thời gian chờ đợi. Hỗ trợ booking vé máy bay nộp hồ sơ chuẩn xác.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row justify-center gap-4 mb-12">
-            <a href="#lead-form" className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-lg text-navy bg-gold hover:bg-yellow-500 transition-all shadow-lg shadow-gold/20">
-              Nhận Đánh Giá Hồ Sơ Miễn Phí
-              <ArrowRight className="ml-2 w-5 h-5" />
-            </a>
-          </div>
+    <section className="relative min-h-[750px] lg:min-h-[850px] flex items-center pt-20 overflow-hidden">
+      {/* Cinematic Background with Slow-Pan */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        <img 
+          src="/images/hero-bg.png" 
+          alt="Luxury Airport Experience" 
+          className="w-full h-full object-cover animate-slow-pan scale-110"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-abtrip-blue via-abtrip-blue/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-abtrip-gray-bg via-transparent to-transparent opacity-50" />
+      </div>
 
-          <div className="flex flex-wrap justify-center items-center gap-6 mb-16 opacity-70 grayscale hover:grayscale-0 transition-all duration-500">
-            <div className="flex items-center space-x-2 bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm border border-white/10">
-              <span className="font-bold text-sm tracking-wider">IATA</span>
-              <span className="text-xs">CERTIFIED</span>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10 w-full py-16 lg:py-24">
+        <div className="max-w-4xl">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 glass rounded-full mb-8 border border-white/20 shadow-xl shadow-blue-900/10">
+              <Star className="w-4 h-4 text-abtrip-orange fill-abtrip-orange" />
+              <span className="text-[11px] md:text-xs font-black text-abtrip-blue uppercase tracking-[0.2em]">
+                Chuyên gia hàng không & thủ tục visa uy tín
+              </span>
             </div>
-            <div className="flex items-center space-x-2 bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm border border-white/10">
-              <span className="font-bold text-sm tracking-wider">SCHENGEN</span>
-              <span className="text-xs">EXPERT</span>
-            </div>
-            <div className="flex items-center space-x-2 bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm border border-white/10">
-              <span className="font-bold text-sm tracking-wider">US/UK/AUS</span>
-              <span className="text-xs">SPECIALIST</span>
-            </div>
-          </div>
+            
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white leading-[0.9] mb-8 drop-shadow-2xl">
+              NÂNG TẦM <br />
+              <span className="text-abtrip-orange text-shadow-glow">MỌI HÀNH TRÌNH</span>
+            </h1>
+            
+            <p className="text-xl md:text-2xl text-blue-50 font-medium mb-12 max-w-2xl leading-relaxed opacity-90">
+              ABTRIP không chỉ là đại lý vé máy bay. Chúng tôi là người đồng hành tin cậy, giúp bạn kiến tạo những chuyến đi an toàn, đẳng cấp và tối ưu chi phí.
+            </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-            <div className="bg-white/5 backdrop-blur-sm p-6 rounded-xl border border-white/10">
-              <ShieldCheck className="w-8 h-8 text-gold mb-4" />
-              <h3 className="font-semibold text-lg mb-2">Hồ sơ phức tạp?</h3>
-              <p className="text-gray-400 text-sm">Chúng tôi đơn giản hóa mọi thủ tục, chuẩn hóa giấy tờ theo đúng yêu cầu Đại sứ quán.</p>
+            {/* Feature Pills */}
+            <div className="flex flex-wrap gap-4 mb-14">
+              {[
+                { icon: ShieldCheck, text: "Bảo mật GDS 100%" },
+                { icon: CheckCircle2, text: "Hỗ trợ Visa Chuyên sâu" },
+                { icon: Clock, text: "Tư vấn Tận tâm" }
+              ].map((feat, i) => (
+                <motion.div 
+                  key={i}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.4 + (i * 0.1) }}
+                  className="flex items-center gap-2 px-5 py-2.5 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10"
+                >
+                  <feat.icon className="w-5 h-5 text-abtrip-orange" />
+                  <span className="text-sm font-bold text-white/90">{feat.text}</span>
+                </motion.div>
+              ))}
             </div>
-            <div className="bg-white/5 backdrop-blur-sm p-6 rounded-xl border border-white/10">
-              <CheckCircle2 className="w-8 h-8 text-gold mb-4" />
-              <h3 className="font-semibold text-lg mb-2">Sợ trượt tốn tiền?</h3>
-              <p className="text-gray-400 text-sm">Phân tích hồ sơ 1:1, tối ưu tỷ lệ đậu cao nhất. Không nhận hồ sơ nếu không khả thi.</p>
+
+            <div className="flex flex-col sm:flex-row items-center gap-6">
+              <button className="group relative px-10 py-5 bg-abtrip-orange hover:bg-orange-600 text-white font-black rounded-2xl shadow-2xl shadow-orange-500/30 transition-all hover:-translate-y-1 active:scale-95 overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                <span className="flex items-center gap-3">
+                  KHÁM PHÁ NGAY <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </button>
+              
+              <div className="flex -space-x-4">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className="w-12 h-12 rounded-full border-4 border-abtrip-blue overflow-hidden shadow-lg">
+                    <img src={`https://i.pravatar.cc/150?img=${i+10}`} alt="Expert" className="w-full h-full object-cover" />
+                  </div>
+                ))}
+                <div className="flex flex-col ml-6 justify-center">
+                  <div className="flex items-center gap-1">
+                    {[1, 2, 3, 4, 5].map((s) => <Star key={s} className="w-3 h-3 text-yellow-400 fill-yellow-400" />)}
+                  </div>
+                  <span className="text-xs font-bold text-white/70">5,000+ Khách hàng tin dùng</span>
+                </div>
+              </div>
             </div>
-            <div className="bg-white/5 backdrop-blur-sm p-6 rounded-xl border border-white/10">
-              <Clock className="w-8 h-8 text-gold mb-4" />
-              <h3 className="font-semibold text-lg mb-2">Không có thời gian?</h3>
-              <p className="text-gray-400 text-sm">Xử lý online 100% cho hộ chiếu, giao nhận tận nhà. Tiết kiệm tối đa thời gian đi lại.</p>
-            </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

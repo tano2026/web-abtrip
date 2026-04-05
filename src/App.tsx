@@ -13,10 +13,16 @@ import VisaService from './pages/VisaService';
 import EsimPage from './pages/EsimPage';
 import AdminDashboard from './pages/AdminDashboard';
 import DestinationDetail from './pages/DestinationDetail';
+import Blog from './pages/Blog';
+import TermsOfService from './pages/TermsOfService';
+import AboutUs from './pages/AboutUs';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import SEO from './components/SEO';
 
 export default function App() {
   return (
     <Router>
+      <SEO />
       <div className="min-h-screen flex flex-col font-sans">
         <Routes>
           {/* Admin Route without global Navbar/Footer */}
@@ -32,7 +38,11 @@ export default function App() {
                   <Route path="/flights" element={<FlightResults />} />
                   <Route path="/visa" element={<VisaService />} />
                   <Route path="/esim" element={<EsimPage />} />
+                  <Route path="/blog" element={<Blog />} />
                   <Route path="/destination/:id" element={<DestinationDetail />} />
+                   <Route path="/dieu-khoan-su-dung" element={<TermsOfService />} />
+                  <Route path="/chinh-sach-bao-mat" element={<PrivacyPolicy />} />
+                  <Route path="/ve-chung-toi" element={<AboutUs />} />
                 </Routes>
               </main>
               <Footer />
@@ -44,6 +54,3 @@ export default function App() {
     </Router>
   );
 }
-
-
-

@@ -1,16 +1,64 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap&subset=vietnamese');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap&subset=vietnamese');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --color-abtrip-blue: #003366;
-  --color-abtrip-orange: #FF6F61;
-  --color-abtrip-gray: #F8FAFC;
+  --font-display: "Outfit", var(--font-sans);
+  
+  /* ABTRIP Premium Palette (Aviation & Luxury) */
+  --color-abtrip-blue: oklch(24.58% 0.12 258.11); /* Deep Professional Blue */
+  --color-abtrip-orange: oklch(65.17% 0.22 36.37); /* Sunset Safety Orange */
+  --color-abtrip-gold: oklch(79.52% 0.16 85.12); /* Membership Gold */
+  --color-abtrip-gray-bg: oklch(98.11% 0.005 258.11); /* Soft Sky Gray */
+  
+  /* Dynamic Tokens */
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  --border-glass: 1px solid rgba(255, 255, 255, 0.1);
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2.5rem;
 }
 
-body {
-  font-family: var(--font-sans);
-  background-color: var(--color-abtrip-gray);
-  color: #0F172A;
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-abtrip-gray-bg);
+    color: #0F172A;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: var(--border-glass);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glass-dark {
+    background: rgba(0, 51, 102, 0.4);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-abtrip-blue to-abtrip-orange;
+  }
+
+  .animate-slow-pan {
+    animation: slow-pan 20s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes slow-pan {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.1) translate(-2%, -2%); }
 }
 
