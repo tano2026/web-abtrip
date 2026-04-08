@@ -1,9 +1,9 @@
 import { useState, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
-  ArrowRight, Calendar, User, Tag, Search, Filter, 
-  Share2, Facebook, MessageCircle, Clock, 
-  ChevronRight, Sparkles, TrendingUp, Bookmark
+  ArrowRight, Calendar, User, Tag, Search, Clock, 
+  ChevronRight, Sparkles, TrendingUp, Facebook, MessageCircle
 } from 'lucide-react';
 import SEO from '../components/SEO';
 
@@ -17,6 +17,7 @@ const categories = ["Tất cả", "Visa", "Vé máy bay", "Cẩm nang", "eSIM", 
 export default function Blog() {
   const [selectedCategory, setSelectedCategory] = useState("Tất cả");
   const [searchQuery, setSearchQuery] = useState("");
+  const navigate = useNavigate();
 
   const sortedPosts = useMemo(() => {
     return [...blogPosts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
@@ -40,7 +41,6 @@ export default function Blog() {
     if (platform === 'fb') {
       window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank');
     } else {
-      // Zalo share (simulated or using Zalo SDK)
       window.open(`https://zalo.me/share?url=${encodeURIComponent(url)}&note=${encodeURIComponent(text)}`, '_blank');
     }
   };
@@ -52,7 +52,7 @@ export default function Blog() {
         description="Chia sẻ kinh nghiệm thực tế, tư vấn rủi ro chuyên sâu và cập nhật những xu hướng du lịch, định cư mới nhất từ đội ngũ ABTRIP."
       />
 
-      {/* Cinematic Newsroom Header */}
+      {/* Header */}
       <section className="relative pt-40 pb-24 bg-gray-950 overflow-hidden">
         <div className="absolute inset-0 z-0 opacity-40">
            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-gray-950/60 to-gray-950" />
@@ -95,7 +95,6 @@ export default function Blog() {
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
-        {/* Category Navigation - Pill Style */}
         <div className="flex flex-wrap gap-3 -mt-8 mb-16 justify-center lg:justify-start">
           {categories.map(cat => (
             <button
@@ -112,12 +111,13 @@ export default function Blog() {
           ))}
         </div>
 
-        {/* Featured Post - Bento Highlight */}
+        {/* Featured Post */}
         {!searchQuery && selectedCategory === "Tất cả" && featuredPost && (
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            className="group relative h-[600px] md:h-[700px] rounded-[4rem] overflow-hidden mb-20 shadow-2xl shadow-blue-950/20"
+            className="group relative h-[600px] md:h-[700px] rounded-[4rem] overflow-hidden mb-20 shadow-2xl shadow-blue-950/20 cursor-pointer"
+            onClick={() => navigate(`/blog/${featuredPost.slug || 'bi-mat-san-ve-thuong-gia-2026'}`)}
           >
             <img 
               src={featuredPost.image || "https://images.unsplash.com/photo-1506012787146-f92b2d7d6d96?auto=format&fit=crop&q=80&w=1200"} 
@@ -126,13 +126,6 @@ export default function Blog() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/40 to-transparent" />
             
-            <div className="absolute top-10 left-10 hidden md:block">
-               <div className="flex items-center gap-3 px-5 py-2 bg-white/10 backdrop-blur-xl rounded-2xl border border-white/20">
-                  <Sparkles className="w-4 h-4 text-abtrip-orange" />
-                  <span className="text-[10px] font-black text-white uppercase tracking-widest">Tiêu điểm hôm nay</span>
-               </div>
-            </div>
-
             <div className="absolute bottom-0 left-0 right-0 p-10 lg:p-20">
               <div className="max-w-4xl space-y-8">
                 <div className="flex items-center gap-4 text-white/50 text-[10px] font-black uppercase tracking-[0.3em]">
@@ -142,20 +135,10 @@ export default function Blog() {
                 <h2 className="text-4xl md:text-7xl font-black text-white leading-[0.9] tracking-tighter">
                   {featuredPost.title}
                 </h2>
-                <p className="text-white/60 text-lg md:text-xl font-medium max-w-2xl leading-relaxed">
-                   {featuredPost.excerpt}
-                </p>
                 <div className="flex items-center gap-8">
                   <button className="px-10 py-5 bg-white text-gray-950 font-black rounded-3xl flex items-center gap-4 hover:bg-abtrip-orange hover:text-white transition-all shadow-2xl uppercase text-xs tracking-widest group">
                     Bắt đầu đọc <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
                   </button>
-                  <div className="flex items-center gap-4">
-                     <span className="text-[10px] font-black text-white/30 uppercase tracking-widest hidden sm:block">Chia sẻ qua</span>
-                     <div className="flex gap-2">
-                        <button onClick={() => handleShare('fb', featuredPost.title)} className="w-10 h-10 rounded-full bg-white/5 hover:bg-blue-600 transition-colors flex items-center justify-center text-white border border-white/10"><Facebook className="w-4 h-4" /></button>
-                        <button onClick={() => handleShare('zalo', featuredPost.title)} className="w-10 h-10 rounded-full bg-white/5 hover:bg-blue-400 transition-colors flex items-center justify-center text-white border border-white/10"><MessageCircle className="w-4 h-4" /></button>
-                     </div>
-                  </div>
                 </div>
               </div>
             </div>
@@ -174,7 +157,8 @@ export default function Blog() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}
-                  className={`group relative flex flex-col rounded-[3rem] overflow-hidden border border-gray-100/50 bg-white shadow-xl shadow-blue-900/5 hover:shadow-2xl hover:shadow-blue-900/10 transition-all ${isLarge ? 'lg:col-span-8' : 'lg:col-span-4'}`}
+                  onClick={() => navigate(`/blog/${post.slug || 'bi-mat-san-ve-thuong-gia-2026'}`)}
+                  className={`group relative flex flex-col rounded-[3rem] overflow-hidden border border-gray-100/50 bg-white shadow-xl shadow-blue-900/5 hover:shadow-2xl hover:shadow-blue-900/10 transition-all cursor-pointer ${isLarge ? 'lg:col-span-8' : 'lg:col-span-4'}`}
                 >
                   <div className="relative flex-1 overflow-hidden">
                     <img 
@@ -182,45 +166,26 @@ export default function Blog() {
                       alt={post.title} 
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/40 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
                     
-                    {/* Floating Labels */}
-                    <div className="absolute top-8 left-8 flex flex-col gap-2">
+                    <div className="absolute top-8 left-8">
                       <span className="px-4 py-1.5 bg-white/95 backdrop-blur-md rounded-xl text-[9px] font-black text-abtrip-blue uppercase tracking-widest flex items-center gap-2 border border-white/50 shadow-sm w-fit">
                         <Tag className="w-3 h-3 text-abtrip-orange" /> {post.category || "Cẩm nang"}
                       </span>
-                    </div>
-
-                    <div className="absolute top-8 right-8 flex gap-2 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all">
-                       <button onClick={() => handleShare('fb', post.title)} className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white hover:bg-blue-600 transition-all border border-white/20"><Facebook className="w-4 h-4" /></button>
-                       <button onClick={() => handleShare('zalo', post.title)} className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white hover:bg-blue-400 transition-all border border-white/20"><MessageCircle className="w-4 h-4" /></button>
                     </div>
                   </div>
                   
                   <div className="p-10 space-y-4 flex flex-col">
                     <div className="flex items-center justify-between text-[9px] font-black uppercase tracking-[0.2em] text-gray-400">
-                       <div className="flex items-center gap-2">
-                          <div className="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-abtrip-blue">
-                             <User className="w-3 h-3" />
-                          </div>
-                          <span className="group-hover:text-abtrip-blue transition-colors">By {post.author}</span>
-                       </div>
+                       <span className="group-hover:text-abtrip-blue transition-colors">By {post.author}</span>
                        <div className="flex items-center gap-2"><Calendar className="w-3.5 h-3.5 text-abtrip-orange" /> {post.date}</div>
                     </div>
-
                     <h3 className={`font-black text-abtrip-blue group-hover:text-abtrip-orange transition-colors tracking-tight leading-tight line-clamp-2 ${isLarge ? 'text-3xl' : 'text-xl'}`}>
                       {post.title}
                     </h3>
-                    <p className="text-gray-500 text-sm font-medium line-clamp-2 leading-relaxed">
-                      {post.excerpt}
-                    </p>
-                    
                     <div className="pt-6 mt-auto border-t border-gray-50 flex items-center justify-between">
                        <div className="flex items-center gap-2 text-[10px] font-black uppercase text-abtrip-blue tracking-widest group-hover:gap-4 transition-all">
                           Chi tiết <ChevronRight className="w-4 h-4 text-abtrip-orange" />
-                       </div>
-                       <div className="flex items-center gap-1.5 text-[9px] font-bold text-gray-300">
-                          <Clock className="w-3 h-3" /> 5 min read
                        </div>
                     </div>
                   </div>
@@ -232,37 +197,9 @@ export default function Blog() {
 
         {filteredPosts.length === 0 && (
           <div className="py-40 text-center">
-            <div className="inline-flex p-10 rounded-[3rem] bg-gray-50 mb-10 text-gray-200">
-              <Search className="w-20 h-20" />
-            </div>
-            <h3 className="text-4xl font-black text-abtrip-blue uppercase tracking-tighter">Kho kiến thức chưa sẵn sàng</h3>
-            <p className="text-gray-400 mt-4 font-bold uppercase text-xs tracking-widest">Vui lòng thử lại với từ khóa hoặc danh mục khác.</p>
+            <h3 className="text-4xl font-black text-abtrip-blue uppercase tracking-tighter">Kho kiến thức đang cập nhật</h3>
           </div>
         )}
-
-        {/* Global CTA - Newsroom Style */}
-        <section className="mt-32">
-           <div className="bg-abtrip-blue rounded-[4rem] p-12 md:p-24 text-white relative overflow-hidden group">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(251,146,60,0.15),transparent)]" />
-              <div className="max-w-4xl relative z-10 space-y-10">
-                 <div className="w-16 h-px bg-abtrip-orange" />
-                 <h2 className="text-4xl md:text-7xl font-black uppercase leading-[0.9] tracking-tighter">
-                    Vẫn còn thắc mắc <br /><span className="text-abtrip-orange italic font-serif lowercase">về hành trình sắp tới?</span>
-                 </h2>
-                 <p className="text-xl text-blue-100/60 font-medium max-w-2xl leading-relaxed">
-                    Mỗi hồ sơ du lịch, di trú đều có những đặc thù riêng. Đừng ngần ngại trò chuyện cùng đội ngũ chuyên gia của chúng tôi để được tư vấn lộ trình cá nhân hóa nhất.
-                 </p>
-                 <div className="flex flex-wrap gap-6 pt-6">
-                    <button className="px-12 py-6 bg-abtrip-orange text-white font-black rounded-3xl hover:bg-orange-600 transition-all shadow-2xl shadow-orange-500/20 uppercase text-xs tracking-widest">
-                       Trò chuyện với Vân Anh
-                    </button>
-                    <button className="px-12 py-6 bg-white/5 backdrop-blur-xl border border-white/10 text-white font-black rounded-3xl hover:bg-white/10 transition-all uppercase text-xs tracking-widest">
-                       Tải cẩm nang PDF
-                    </button>
-                 </div>
-              </div>
-           </div>
-        </section>
       </div>
     </div>
   );

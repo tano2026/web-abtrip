@@ -59,7 +59,10 @@ export default function Hero() {
             </div>
 
             <div className="flex flex-col sm:flex-row items-center gap-6">
-              <button className="group relative px-10 py-5 bg-abtrip-orange hover:bg-orange-600 text-white font-black rounded-2xl shadow-2xl shadow-orange-500/30 transition-all hover:-translate-y-1 active:scale-95 overflow-hidden">
+              <button 
+                onClick={() => document.getElementById('search-hub')?.scrollIntoView({ behavior: 'smooth' })}
+                className="group relative px-10 py-5 bg-abtrip-orange hover:bg-orange-600 text-white font-black rounded-2xl shadow-2xl shadow-orange-500/30 transition-all hover:-translate-y-1 active:scale-95 overflow-hidden"
+              >
                 <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                 <span className="flex items-center gap-3">
                   KHÁM PHÁ NGAY <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />

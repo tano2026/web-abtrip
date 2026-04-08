@@ -14,9 +14,14 @@ import EsimPage from './pages/EsimPage';
 import AdminDashboard from './pages/AdminDashboard';
 import DestinationDetail from './pages/DestinationDetail';
 import Blog from './pages/Blog';
+import ToursPage from './pages/ToursPage';
 import TermsOfService from './pages/TermsOfService';
 import AboutUs from './pages/AboutUs';
 import PrivacyPolicy from './pages/PrivacyPolicy';
+import PartnersPage from './pages/PartnersPage';
+import ContactPage from './pages/ContactPage';
+import BlogDetail from './pages/BlogDetail';
+import TourDetail from './pages/TourDetail';
 import SEO from './components/SEO';
 
 export default function App() {
@@ -38,11 +43,16 @@ export default function App() {
                   <Route path="/flights" element={<FlightResults />} />
                   <Route path="/visa" element={<VisaService />} />
                   <Route path="/esim" element={<EsimPage />} />
+                  <Route path="/tours" element={<ToursPage />} />
                   <Route path="/blog" element={<Blog />} />
                   <Route path="/destination/:id" element={<DestinationDetail />} />
-                   <Route path="/dieu-khoan-su-dung" element={<TermsOfService />} />
+                  <Route path="/dieu-khoan-su-dung" element={<TermsOfService />} />
                   <Route path="/chinh-sach-bao-mat" element={<PrivacyPolicy />} />
                   <Route path="/ve-chung-toi" element={<AboutUs />} />
+                  <Route path="/doi-tac" element={<PartnersPage />} />
+                  <Route path="/lien-he" element={<ContactPage />} />
+                  <Route path="/blog/:slug" element={<BlogDetail />} />
+                  <Route path="/tour/:id" element={<TourDetail />} />
                 </Routes>
               </main>
               <Footer />

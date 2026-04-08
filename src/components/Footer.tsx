@@ -15,8 +15,8 @@ export default function Footer() {
                 { label: 'Điều khoản sử dụng', path: '/dieu-khoan-su-dung' },
                 { label: 'Chính sách bảo mật', path: '/chinh-sach-bao-mat' },
                 { label: 'Tin tức', path: '/blog' },
-                { label: 'Khuyến mãi', path: '/' },
-                { label: 'Liên hệ', path: '/' }
+                { label: 'Hợp tác đại lý', path: '/doi-tac' },
+                { label: 'Liên hệ', path: '/lien-he' }
               ].map((item) => (
                 <li key={item.label}>
                   <Link to={item.path} className="hover:text-abtrip-orange transition-colors flex items-center group">
@@ -57,7 +57,7 @@ export default function Footer() {
                 <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center shrink-0 group-hover:bg-abtrip-orange/20 transition-colors">
                   <MapPin className="w-4 h-4 text-abtrip-orange" />
                 </div>
-                <span className="leading-relaxed">Văn phòng: 16/61 Lạc Trung, Hai Bà Trưng, Hà Nội</span>
+                <span className="leading-relaxed">Văn phòng: Sân bay Quốc tế Nội Bài (T1 & T2), Hà Nội</span>
               </li>
               <li className="flex items-center gap-4 group">
                 <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center shrink-0 group-hover:bg-abtrip-orange/20 transition-colors">

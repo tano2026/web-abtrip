@@ -4,43 +4,28 @@ import {
   ArrowRight, ShieldCheck, Star, CreditCard, 
   UserCheck, ClipboardList, Timer, Search,
   Fingerprint, Sparkles, AlertCircle, Info,
-  BadgeCheck, MessageSquare, Image, HelpCircle
+  BadgeCheck, MessageSquare, Image, HelpCircle,
+  FileSearch, Send, Stamp, ShieldAlert, Laptop,
+  Camera, Shield, MapPin, PhoneCall, Zap
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import SEO from '../components/SEO';
 
 export default function VisaService() {
   const [mainTab, setMainTab] = useState<'visa' | 'passport'>('visa');
-  const [country, setCountry] = useState('Schengen');
-  const [passportType, setPassportType] = useState('new');
 
   const visaSteps = [
-    { id: 1, title: 'Đánh giá hồ sơ', icon: FileCheck, desc: 'Phân tích điểm mạnh/yếu 1:1 bởi chuyên viên Vân Anh' },
-    { id: 2, title: 'Nhận Booking chờ', icon: PlaneTakeoff, desc: 'Giữ chỗ vé máy bay chuẩn IATA để nộp hồ sơ' },
-    { id: 3, title: 'Nộp Lãnh sự', icon: Globe2, desc: 'Hoàn thiện & nộp hồ sơ chuẩn xác, tối ưu lịch hẹn' }
+    { id: 1, title: 'Thẩm định hồ sơ', icon: FileSearch, desc: 'Phân tích điểm mạnh/yếu 1:1 bởi chuyên viên Vân Anh. Xác định tỷ lệ đậu thực tế.' },
+    { id: 2, title: 'Xây dựng lộ trình', icon: ClipboardList, desc: 'Chuẩn bị hồ sơ chứng minh tài chính, công việc & Booking GDS chuẩn xác.' },
+    { id: 3, title: 'Nộp & Phỏng vấn', icon: Send, desc: 'Hỗ trợ đặt lịch hẹn, nộp hồ sơ & luyện phỏng vấn chuyên sâu (nếu có).' },
+    { id: 4, title: 'Nhận kết quả', icon: Stamp, desc: 'Theo dõi tiến độ và nhận Visa tận tay. Cam kết minh bạch kết quả.' }
   ];
 
-  const passportSteps = [
-    { id: 1, title: 'Khai báo Online', icon: ClipboardList, desc: 'Hỗ trợ đăng ký trên Cổng dịch vụ công Quốc gia' },
-    { id: 2, title: 'Ảnh định danh', icon: Image, desc: 'Kiểm tra ảnh chuẩn ICAO, không lo bị trả hồ sơ' },
-    { id: 3, title: 'Theo dõi & Nhận', icon: Search, desc: 'Giám sát tiến độ, hỗ trợ nhận hộ chiếu tại nhà' }
-  ];
-
-  const visaServices = [
-    "Khai form DS-160/Schengen chuẩn xác",
-    "Sắp xếp hồ sơ khoa học, logic",
-    "Dịch thuật công chứng chuẩn tư pháp",
-    "Booking vé máy bay giữ chỗ GDS",
-    "Booking khách sạn bảo đảm",
-    "Bảo hiểm du lịch quốc tế chuyên sâu"
-  ];
-
-  const passportServices = [
-    "Hỗ trợ làm CCCD/Hộ chiếu gắn chip lần đầu",
-    "Đổi hộ chiếu cũ sang hộ chiếu gắn chip",
-    "Cấp lại hộ chiếu bị mất/hỏng nhanh chóng",
-    "Dịch vụ lấy nhanh (Fast-track) cho việc gấp",
-    "Hỗ trợ thủ tục cho trẻ em, người ngoại tỉnh",
-    "Tư vấn hồ sơ định danh điện tử Mức 2"
+  const passportFeatures = [
+    { title: "Hỗ trợ nộp hồ sơ chuẩn 4.0", desc: "Khai báo Cổng dịch vụ công Quốc gia nhanh chóng, bypass các lỗi treo hệ thống phổ biến.", icon: Laptop },
+    { title: "Định danh điện tử VNeID", desc: "Hướng dẫn xác thực tài khoản Mức 2 và liên kết dữ liệu dân cư để làm hộ chiếu online.", icon: Fingerprint },
+    { title: "Ảnh định danh ICAO", desc: "Phòng lab kiểm tra ảnh bằng phần mềm chuyên dụng, đảm bảo 100% ảnh được hệ thống chấp nhận.", icon: Camera },
+    { title: "Giao nhận tận tay", desc: "Hợp tác cùng Bưu điện Việt Nam để giao hộ chiếu đến đúng địa chỉ đăng ký của anh chị.", icon: MapPin }
   ];
 
   const handleZaloRedirect = (service: string) => {
@@ -48,63 +33,80 @@ export default function VisaService() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-20">
-      {/* Dynamic Header / Hero */}
-      <section className="relative pt-32 pb-40 bg-abtrip-blue overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(59,130,246,0.3),transparent)]" />
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-white/5 to-transparent" />
+    <div className="min-h-screen bg-white pb-32">
+      <SEO 
+        title={mainTab === 'visa' ? "Dịch vụ Visa Quốc Tế | ABTRIP" : "Tư vấn Hộ chiếu 4.0 | ABTRIP"}
+        description="Chuyên gia tư vấn di trú Vân Anh và đội ngũ ABTRIP hỗ trợ Visa, Hộ chiếu chuyên nghiệp, bảo mật và đúng pháp luật."
+      />
+
+      {/* Modern Hero Section */}
+      <section className="relative pt-40 pb-32 bg-gray-950 overflow-hidden">
+        <div className="absolute inset-0 z-0">
+           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-gray-950/60 to-white" />
+           <div className="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,rgba(251,146,60,0.1),transparent)]" />
+           <div className="absolute top-0 right-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20" />
+        </div>
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="flex flex-col lg:flex-row items-center gap-20">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
-              className="flex-1 space-y-8"
+              className="flex-1 space-y-10"
             >
-              {/* Service Toggle */}
-              <div className="inline-flex p-1.5 bg-white/10 backdrop-blur-3xl rounded-3xl border border-white/10">
+              <div className="inline-flex p-1.5 bg-white/5 backdrop-blur-3xl rounded-[2rem] border border-white/10 shadow-2xl">
                 <button 
                   onClick={() => setMainTab('visa')}
-                  className={`px-8 py-3 rounded-2xl text-xs font-black uppercase tracking-widest transition-all ${mainTab === 'visa' ? 'bg-white text-abtrip-blue shadow-xl' : 'text-white/60 hover:text-white'}`}
+                  className={`px-10 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all ${mainTab === 'visa' ? 'bg-abtrip-orange text-white shadow-xl shadow-orange-500/20' : 'text-white/40 hover:text-white'}`}
                 >
                   Dịch vụ Visa
                 </button>
                 <button 
                   onClick={() => setMainTab('passport')}
-                  className={`px-8 py-3 rounded-2xl text-xs font-black uppercase tracking-widest transition-all ${mainTab === 'passport' ? 'bg-white text-abtrip-blue shadow-xl' : 'text-white/60 hover:text-white'}`}
+                  className={`px-10 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all ${mainTab === 'passport' ? 'bg-abtrip-orange text-white shadow-xl shadow-orange-500/20' : 'text-white/40 hover:text-white'}`}
                 >
                   Dịch vụ Hộ chiếu
                 </button>
               </div>
 
-              <div className="space-y-6">
-                <h1 className="text-5xl md:text-7xl font-black text-white leading-[0.9] tracking-tighter uppercase">
-                  {mainTab === 'visa' ? (
-                     <>Hành trình chạm ngõ <br /><span className="text-abtrip-orange">Thế giới.</span></>
-                  ) : (
-                     <>Hộ chiếu 4.0 <br /><span className="text-abtrip-orange">Đúng chuẩn.</span></>
-                  )}
-                </h1>
-                <p className="text-xl text-blue-100/80 font-medium max-w-xl">
-                  {mainTab === 'visa' 
-                    ? "Tối ưu tỷ lệ đậu cho các quốc gia 'khó tính' (Schengen, Mỹ, Úc...). Quy trình minh bạch, hỗ trợ hồ sơ yếu."
-                    : "Hỗ trợ nộp hồ sơ Online Cổng dịch vụ công, đổi hộ chiếu gắn chip nhanh chóng, không cần chờ đợi xếp hàng."}
-                </p>
-              </div>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={mainTab}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  className="space-y-6"
+                >
+                  <h1 className="text-6xl md:text-8xl font-black text-white leading-[0.85] tracking-tighter uppercase">
+                     {mainTab === 'visa' ? (
+                        <>Tự tin bước ra <br /><span className="text-abtrip-orange italic font-serif lowercase">thế giới.</span></>
+                     ) : (
+                        <>Hộ chiếu 4.0 <br /><span className="text-abtrip-orange italic font-serif lowercase">tại nhà.</span></>
+                     )}
+                  </h1>
+                  <p className="text-xl text-white/50 font-medium max-w-xl leading-relaxed">
+                     {mainTab === 'visa' 
+                       ? "Chúng tôi không chỉ là đại lý vé máy bay, chúng tôi là chuyên gia kiến tạo lộ trình di trú an toàn và tối ưu tỷ lệ đậu cho bạn."
+                       : "Hỗ trợ tư vấn thủ tục nộp hồ sơ hộ chiếu trực tuyến đúng quy định pháp luật. Nhanh gọn, minh bạch, bảo mật thông tin tuyệt đối."}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
 
-              <div className="flex items-center gap-6">
-                 <button onClick={() => handleZaloRedirect(mainTab)} className="px-10 py-5 bg-abtrip-orange text-white font-black rounded-3xl hover:bg-orange-600 transition-all shadow-2xl shadow-orange-500/20 uppercase text-xs tracking-widest">
-                    Tư vấn miễn phí ngay
+              <div className="flex flex-wrap items-center gap-8 pt-4">
+                 <button onClick={() => handleZaloRedirect(mainTab)} className="px-12 py-6 bg-white text-gray-950 font-black rounded-3xl hover:bg-abtrip-orange hover:text-white transition-all shadow-2xl uppercase text-[10px] tracking-widest flex items-center gap-3 group">
+                    Bắt đầu tư vấn <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
                  </button>
-                 <div className="flex -space-x-3">
-                    {[1,2,3].map(i => (
-                      <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-gray-200 overflow-hidden">
-                        <img src={`https://i.pravatar.cc/100?img=${i+20}`} alt="Expert" className="w-full h-full object-cover" />
-                      </div>
-                    ))}
-                    <div className="pl-6">
-                       <p className="text-[10px] font-black text-white/40 uppercase tracking-widest">Đang trực tuyến</p>
-                       <p className="text-xs font-bold text-white uppercase">Vân Anh & Tiệp</p>
+                 <div className="flex items-center gap-4">
+                    <div className="flex -space-x-3">
+                       {[1,2,3].map(i => (
+                         <div key={i} className="w-12 h-12 rounded-full border-4 border-gray-950 bg-gray-800 overflow-hidden shadow-xl">
+                           <img src={`https://i.pravatar.cc/100?img=${i+20}`} alt="Expert" className="w-full h-full object-cover" />
+                         </div>
+                       ))}
+                    </div>
+                    <div>
+                       <p className="text-[10px] font-black text-white/30 uppercase tracking-widest mb-1">Chủ nhiệm hỗ trợ</p>
+                       <p className="text-xs font-bold text-white uppercase">Chuyên gia Vân Anh</p>
                     </div>
                  </div>
               </div>
@@ -115,201 +117,166 @@ export default function VisaService() {
               animate={{ opacity: 1, scale: 1 }}
               className="hidden lg:block flex-1 relative"
             >
-              <div className="absolute inset-0 bg-blue-500/20 blur-[120px] rounded-full" />
-              <div className="relative glass p-10 rounded-[3rem] border border-white/20 shadow-2xl overflow-hidden group">
-                 <div className="absolute top-0 right-0 p-8">
-                    <Sparkles className="w-10 h-10 text-abtrip-orange/40 animate-pulse" />
-                 </div>
-                 <div className="space-y-10 relative z-10">
-                    <div className="flex items-center gap-6">
-                       <div className="w-16 h-16 bg-white/10 rounded-3xl flex items-center justify-center text-white">
-                          {mainTab === 'visa' ? <Globe2 className="w-8 h-8" /> : <Fingerprint className="w-8 h-8" />}
-                       </div>
-                       <div>
-                          <h4 className="text-2xl font-black text-white uppercase tracking-tighter">
-                            {mainTab === 'visa' ? 'Visa Success Rate' : 'Online Approval'}
-                          </h4>
-                          <p className="text-abtrip-orange font-black text-lg">98.5% Highly Reliable</p>
-                       </div>
-                    </div>
-                    <div className="space-y-4">
-                       <div className="flex justify-between text-[10px] font-black text-white/40 uppercase tracking-widest">
-                          <span>Processing Speed</span>
-                          <span>Express Service</span>
-                       </div>
-                       <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
-                          <motion.div 
-                            initial={{ width: 0 }}
-                            animate={{ width: '85%' }}
-                            transition={{ duration: 2 }}
-                            className="h-full bg-abtrip-orange" 
-                          />
-                       </div>
-                    </div>
-                 </div>
-              </div>
+               <div className="absolute inset-0 bg-orange-500/20 blur-[120px] rounded-full animate-pulse" />
+               <div className="relative p-12 rounded-[4rem] bg-white/5 backdrop-blur-3xl border border-white/10 shadow-2xl group overflow-hidden">
+                  <div className="absolute -top-12 -right-12 w-48 h-48 bg-abtrip-orange/10 rounded-full blur-3xl" />
+                  <div className="space-y-12">
+                     <div className="flex items-center gap-8">
+                        <div className="w-20 h-20 bg-white/10 rounded-[2rem] flex items-center justify-center text-abtrip-orange group-hover:rotate-12 transition-transform">
+                           <ShieldCheck className="w-10 h-10" />
+                        </div>
+                        <div>
+                           <h4 className="text-3xl font-black text-white uppercase tracking-tighter">Bảo mật thông tin</h4>
+                           <p className="text-abtrip-orange font-black text-lg">Mã hóa dữ liệu 256-bit</p>
+                        </div>
+                     </div>
+                     <div className="grid grid-cols-2 gap-8">
+                        <div className="space-y-2">
+                           <div className="text-4xl font-black text-white tracking-widest">24/7</div>
+                           <div className="text-[9px] font-black text-white/30 uppercase tracking-widest">Support Line</div>
+                        </div>
+                        <div className="space-y-2">
+                           <div className="text-4xl font-black text-white tracking-widest">Express</div>
+                           <div className="text-[9px] font-black text-white/30 uppercase tracking-widest">Processing</div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Main Feature Area */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20 relative z-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-8 space-y-8">
-            <div className="bg-white rounded-[3.5rem] p-10 md:p-16 shadow-2xl shadow-blue-900/5 border border-gray-100">
-               <div className="flex items-center justify-between mb-12">
-                  <div>
-                    <h2 className="text-3xl font-black text-abtrip-blue uppercase tracking-tighter">
-                       {mainTab === 'visa' ? 'Danh mục Visa ưu tiên' : 'Dịch vụ Hộ chiếu định danh'}
-                    </h2>
-                    <p className="text-sm font-bold text-gray-400 uppercase tracking-widest mt-2 italic">
-                       Professional & Secure Travel Documents
-                    </p>
-                  </div>
-                  <HelpCircle className="w-6 h-6 text-gray-300 hidden md:block" />
-               </div>
-
-               {mainTab === 'visa' ? (
-                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-12">
-                   {['Schengen', 'Hoa Kỳ', 'Úc / NZ', 'Canada', 'Nhật Bản', 'Hàn Quốc'].map((c) => (
-                     <button
-                       key={c}
-                       onClick={() => setCountry(c)}
-                       className={`p-6 rounded-[2rem] font-black uppercase text-[10px] tracking-widest transition-all border-2 ${
-                         country === c 
-                           ? 'bg-abtrip-blue text-white border-abtrip-blue shadow-2xl scale-105' 
-                           : 'bg-gray-50 text-gray-400 border-gray-50 hover:border-gray-200 hover:text-abtrip-blue'
-                       }`}
-                     >
-                       {c}
-                     </button>
-                   ))}
-                 </div>
-               ) : (
-                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
-                   {[
-                     { id: 'new', label: 'Cấp mới Hộ chiếu', icon: CreditCard },
-                     { id: 'lost', label: 'Cấp lại Hộ chiếu mất', icon: AlertCircle },
-                     { id: 'fast', label: 'Lấy nhanh trong tuần', icon: Timer },
-                     { id: 'renew', label: 'Đổi hộ chiếu gắn chip', icon: Fingerprint }
-                   ].map((p) => (
-                     <button
-                       key={p.id}
-                       onClick={() => setPassportType(p.id)}
-                       className={`flex items-center gap-4 p-6 rounded-[2rem] transition-all border-2 ${
-                         passportType === p.id 
-                           ? 'bg-abtrip-blue text-white border-abtrip-blue shadow-2xl scale-105' 
-                           : 'bg-gray-50 text-gray-400 border-gray-50 hover:border-gray-200 hover:text-abtrip-blue'
-                       }`}
-                     >
-                       <p.icon className="w-5 h-5 shrink-0" />
-                       <span className="font-black uppercase text-[10px] tracking-widest">{p.label}</span>
-                     </button>
-                   ))}
-                 </div>
-               )}
-
-               <div className="p-10 bg-gray-950 rounded-[3rem] text-white">
-                  <div className="flex items-center gap-3 mb-8">
-                     <BadgeCheck className="w-6 h-6 text-abtrip-orange" />
-                     <h3 className="text-xl font-black uppercase tracking-tighter">
-                        Chi tiết dịch vụ {mainTab === 'visa' ? country : 'Hỗ trợ'}
-                     </h3>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {(mainTab === 'visa' ? visaServices : passportServices).map((item, i) => (
-                      <div key={i} className="flex items-start gap-4">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
-                        <span className="text-blue-50/70 font-medium text-sm leading-snug">{item}</span>
+      {/* Main Content Area */}
+      <AnimatePresence mode="wait">
+        {mainTab === 'passport' ? (
+          <motion.div
+            key="passport-landing"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -30 }}
+            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20 relative z-20 space-y-20"
+          >
+            {/* Passport Showcase */}
+            <div className="bg-white rounded-[4rem] shadow-2xl p-10 md:p-20 border border-gray-100 grid lg:grid-cols-2 gap-20 items-center">
+              <div className="space-y-10">
+                <div className="inline-block px-6 py-2 bg-blue-50 text-abtrip-blue text-[10px] font-black uppercase tracking-widest rounded-full">
+                  Dịch vụ hỗ trợ chuyên sâu
+                </div>
+                <h2 className="text-5xl font-black text-abtrip-blue leading-[0.9] tracking-tighter uppercase">
+                  Tư vấn hộ chiếu <br /><span className="text-abtrip-orange italic font-serif lowercase">đúng chuẩn 4.0.</span>
+                </h2>
+                <div className="grid gap-8">
+                  {passportFeatures.map((f, i) => (
+                    <div key={i} className="flex gap-6 group">
+                      <div className="w-14 h-14 shrink-0 rounded-2xl bg-gray-50 flex items-center justify-center text-gray-400 group-hover:bg-abtrip-blue group-hover:text-white transition-all shadow-sm">
+                        <f.icon className="w-6 h-6" />
                       </div>
-                    ))}
+                      <div className="space-y-1">
+                        <h4 className="text-lg font-black text-abtrip-blue uppercase tracking-tight">{f.title}</h4>
+                        <p className="text-sm text-gray-400 font-medium leading-relaxed">{f.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="relative">
+                <div className="absolute inset-0 bg-blue-500/10 blur-[100px] rounded-full" />
+                <div className="relative p-12 bg-gray-50 rounded-[3rem] border border-gray-100 shadow-inner">
+                  <div className="space-y-8">
+                    <div className="p-8 bg-white rounded-3xl shadow-sm border border-gray-100 space-y-4">
+                      <div className="flex items-center gap-4 text-abtrip-orange">
+                         <Zap className="w-6 h-6" />
+                         <span className="text-xs font-black uppercase tracking-widest italic text-abtrip-blue">Trường hợp ưu tiên</span>
+                      </div>
+                      <h5 className="text-xl font-black text-abtrip-blue uppercase tracking-tight">Cần hộ chiếu khẩn?</h5>
+                      <p className="text-sm text-gray-500 font-medium">Bộ phận chuyên trách của ABTRIP hỗ trợ tư vấn hồ sơ ưu tiên xử lý trong vòng 1-3 ngày làm việc (Theo đúng quy định nộp khẩn của cơ quan nhà nước).</p>
+                    </div>
+
+                    <div className="p-8 bg-abtrip-blue rounded-3xl shadow-xl text-white space-y-4 relative overflow-hidden group">
+                      <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full -mr-8 -mt-8 blur-2xl" />
+                      <h5 className="text-xl font-black uppercase tracking-tight relative z-10">Tư vấn miễn phí</h5>
+                      <p className="text-sm text-blue-100/70 font-medium relative z-10">Chuyên viên hỗ trợ kiểm tra tài khoản VNeID và ảnh định danh hoàn toàn miễn phí trước khi nộp.</p>
+                      <button onClick={() => handleZaloRedirect('passport')} className="w-full py-4 bg-abtrip-orange hover:bg-white hover:text-abtrip-blue text-white font-black rounded-xl text-[10px] uppercase tracking-widest transition-all relative z-10">
+                        Chat với Vân Anh ngay
+                      </button>
+                    </div>
                   </div>
-               </div>
+                </div>
+              </div>
             </div>
 
-            {/* Process Steps */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-               {(mainTab === 'visa' ? visaSteps : passportSteps).map((s, i) => (
-                 <div key={i} className="p-10 rounded-[3rem] bg-white border border-gray-100 hover:shadow-2xl hover:shadow-blue-900/5 transition-all text-center">
-                    <div className="w-16 h-16 bg-gray-50 rounded-3xl flex items-center justify-center mx-auto mb-8">
-                       <s.icon className="w-8 h-8 text-abtrip-blue" />
+            {/* Passport Detail Packages */}
+            <div className="grid md:grid-cols-3 gap-8">
+               {[
+                 { title: "Cấp mới hộ chiếu", icon: BadgeCheck, tags: ["Lần đầu", "Gắn chip"] },
+                 { title: "Gia hạn / Đổi mới", icon: ArrowRightLeft, tags: ["Hết hạn", "Hết trang"] },
+                 { title: "Báo mất / Hỏng", icon: ShieldAlert, tags: ["Mất cắp", "Hư hại"] }
+               ].map((p, i) => (
+                 <div key={i} className="p-10 bg-white rounded-[3rem] border border-gray-100 hover:border-abtrip-orange transition-all hover:-translate-y-2 shadow-sm hover:shadow-2xl text-center group">
+                    <div className="w-20 h-20 bg-gray-50 rounded-[2rem] flex items-center justify-center text-gray-300 mx-auto mb-8 group-hover:bg-orange-50 group-hover:text-abtrip-orange transition-all">
+                       <p.icon className="w-10 h-10" />
                     </div>
-                    <p className="text-[10px] font-black uppercase text-gray-400 tracking-[0.3em] mb-2 leading-none">Bước 0{s.id}</p>
-                    <h4 className="text-xl font-black text-abtrip-blue mb-4 uppercase tracking-tighter">{s.title}</h4>
-                    <p className="text-xs text-gray-500 font-bold uppercase leading-relaxed tracking-tight">{s.desc}</p>
+                    <h4 className="text-2xl font-black text-abtrip-blue uppercase tracking-tight mb-4">{p.title}</h4>
+                    <div className="flex justify-center gap-2">
+                       {p.tags.map(t => <span key={t} className="px-3 py-1 bg-gray-100 text-[8px] font-black text-gray-400 uppercase tracking-widest rounded-lg group-hover:bg-white">{t}</span>)}
+                    </div>
                  </div>
                ))}
             </div>
-          </div>
-
-          {/* Right Side: Sticky Expert Card */}
-          <div className="lg:col-span-4">
-             <div className="sticky top-32 space-y-6">
-                <div className="bg-abtrip-blue p-10 rounded-[3.5rem] text-white relative overflow-hidden group">
-                   <div className="absolute top-0 right-0 w-32 h-32 bg-abtrip-orange/20 rounded-full -mr-16 -mt-16 blur-3xl opacity-50 group-hover:scale-125 transition-transform" />
-                   <div className="relative z-10 space-y-8">
-                      <div className="w-16 h-16 rounded-full border-4 border-white/20 overflow-hidden">
-                         <img src="https://i.pravatar.cc/100?img=15" alt="Vân Anh" className="w-full h-full object-cover" />
-                      </div>
-                      <div>
-                        <h3 className="text-2xl font-black italic uppercase tracking-tighter mb-2">Vân Anh Online.</h3>
-                        <p className="text-blue-100/60 font-medium leading-relaxed italic">
-                          "Anh chị lo lắng hồ sơ yếu? Đừng ngại liên hệ Vân Anh. Một phương án nhỏ từ chuyên gia có thể thay đổi toàn bộ kết quả của bạn."
-                        </p>
-                      </div>
-                      
-                      <div className="space-y-4 pt-4 border-t border-white/10">
-                         <button 
-                           onClick={() => handleZaloRedirect(mainTab)}
-                           className="w-full py-5 bg-white text-abtrip-blue font-black rounded-3xl hover:bg-abtrip-orange hover:text-white transition-all flex items-center justify-center gap-3 shadow-2xl uppercase text-[10px] tracking-widest"
-                         >
-                            <MessageSquare className="w-5 h-5" /> Zalo chuyên viên hồ sơ
-                         </button>
-                         <p className="text-center text-[10px] font-black text-white/30 uppercase tracking-[0.2em]">Response time: ~5 mins</p>
-                      </div>
-                   </div>
+          </motion.div>
+        ) : (
+          /* Visa Content - Existing Refined Structure */
+          <motion.div
+            key="visa-landing"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -30 }}
+            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20 relative z-20 space-y-20"
+          >
+             <div className="bg-white rounded-[4rem] shadow-2xl p-10 md:p-20 border border-gray-100">
+                <div className="text-center max-w-3xl mx-auto mb-20 space-y-6">
+                   <h2 className="text-sm font-black text-abtrip-orange uppercase tracking-[0.3em]">Hệ thống vận hành</h2>
+                   <h3 className="text-5xl font-black text-abtrip-blue uppercase tracking-tighter leading-[0.9]">Quy trình <br /><span className="italic font-serif text-abtrip-orange lowercase">tư vấn tận tâm.</span></h3>
+                   <p className="text-lg text-gray-400 font-medium">Bảo mật thông tin khách hàng là ưu tiên tuyệt đối tại ABTRIP.</p>
                 </div>
 
-                <div className="bg-white p-8 rounded-[3rem] border border-gray-100 shadow-xl shadow-blue-900/5">
-                   <div className="flex items-center gap-4 mb-6">
-                      <div className="w-10 h-10 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600">
-                         <ShieldCheck className="w-5 h-5" />
-                      </div>
-                      <h4 className="font-extrabold uppercase text-[10px] tracking-widest text-gray-500">Security Guarantee</h4>
-                   </div>
-                   <p className="text-[10px] text-gray-400 font-bold uppercase leading-relaxed">
-                      Thông tin cá nhân & dữ liệu định danh của quý khách được mã hóa 256-bit và cam kết chỉ sử dụng cho mục đích nộp hồ sơ chính thống.
-                   </p>
+                <div className="grid md:grid-cols-4 gap-8">
+                   {visaSteps.map((step, i) => (
+                     <div key={i} className="relative group">
+                        <div className="text-9xl font-black text-gray-50 absolute -top-12 -left-6 group-hover:text-blue-50 transition-colors">0{step.id}</div>
+                        <div className="relative p-10 bg-white rounded-[3rem] border border-gray-100 shadow-xl shadow-blue-900/5 group-hover:shadow-blue-900/15 transition-all h-full space-y-6">
+                           <div className="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center text-abtrip-blue group-hover:bg-abtrip-orange group-hover:text-white transition-all">
+                              <step.icon className="w-8 h-8" />
+                           </div>
+                           <h4 className="text-xl font-black text-abtrip-blue tracking-tight uppercase">{step.title}</h4>
+                           <p className="text-gray-500 font-medium leading-relaxed text-sm">{step.desc}</p>
+                        </div>
+                     </div>
+                   ))}
                 </div>
              </div>
-          </div>
-        </div>
-      </section>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      {/* Trust & Policy Section */}
-      <section className="py-32 bg-white mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-           <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
-              <div className="md:col-span-1">
-                 <h3 className="text-5xl font-black text-abtrip-blue uppercase tracking-tighter leading-[0.8] mb-6">Zero <br /><span className="text-abtrip-orange">Risk.</span></h3>
-                 <p className="text-xs font-black text-gray-400 uppercase tracking-widest leading-relaxed">Cam kết dịch vụ chuyên nghiệp & minh bạch 100%.</p>
-              </div>
-              {[
-                { title: "Đánh giá thật", desc: "Chúng tôi chỉ nhận hồ sơ khi thấy có khả năng đậu. Tuyệt đối không nhận bừa để lấy phí hồ sơ.", icon: UserCheck },
-                { title: "GDS Booking", desc: "Mã đặt chỗ vé máy bay thật từ hệ thống GDS, đảm bảo an toàn khi nộp Lãnh sự quán.", icon: PlaneTakeoff },
-                { title: "Bảo mật", desc: "Hồ sơ được số hóa và bảo quản nghiêm ngặt. Cam kết không rò rỉ dữ liệu khách hàng.", icon: ShieldCheck }
-              ].map((item, i) => (
-                <div key={i} className="space-y-4">
-                   <div className="w-12 h-12 bg-gray-50 rounded-2xl flex items-center justify-center text-abtrip-blue shadow-sm">
-                      <item.icon className="w-6 h-6" />
-                   </div>
-                   <h4 className="text-lg font-black text-gray-900 uppercase tracking-tight">{item.title}</h4>
-                   <p className="text-sm font-bold text-gray-500 leading-relaxed italic">{item.desc}</p>
-                </div>
-              ))}
-           </div>
-        </div>
+      {/* Floating Inquiry Section */}
+      <section className="mt-32 px-4">
+         <div className="max-w-7xl mx-auto bg-gray-950 rounded-[4rem] p-12 md:p-24 text-center relative overflow-hidden group">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_0%,rgba(251,146,60,0.15),transparent)]" />
+            <div className="relative z-10 space-y-10">
+               <h2 className="text-4xl md:text-7xl font-black text-white leading-[0.85] tracking-tighter uppercase">
+                  Mọi hành trình <br /><span className="text-abtrip-orange italic font-serif lowercase">bắt đầu từ hồ sơ chuẩn.</span>
+               </h2>
+               <div className="flex flex-col md:flex-row justify-center items-center gap-6">
+                  <button onClick={() => handleZaloRedirect(mainTab)} className="px-16 py-8 bg-abtrip-orange text-white font-black rounded-3xl hover:bg-orange-600 transition-all shadow-2xl shadow-orange-500/30 uppercase text-xs tracking-[0.2em] flex items-center gap-4">
+                     Gửi Hồ Sơ Thẩm Định <PhoneCall className="w-5 h-5" />
+                  </button>
+                  <p className="text-white/40 font-black text-[10px] uppercase tracking-widest max-w-[200px] text-left">Hỗ trợ 24/7 qua Zalo & Hotline chính thức.</p>
+               </div>
+            </div>
+         </div>
       </section>
     </div>
   );

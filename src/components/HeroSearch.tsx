@@ -1,20 +1,38 @@
 import { useState, FormEvent, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Plane, FileText, Map, Search, Calendar, Users, ArrowRightLeft, Smartphone, ChevronDown } from 'lucide-react';
+import { 
+  Plane, FileText, Map, Search, Calendar, Users, 
+  ArrowRightLeft, Smartphone, ChevronDown, Sparkles, 
+  TrendingUp, CheckCircle2, ArrowRight,
+  Globe, Fingerprint, Rocket, X
+} from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import AirportSelect from './AirportSelect';
 import { airports, Airport } from '../data/airports';
 import { getUserLocation, getNearestAirport } from '../utils/geo';
+import { getLunarDate } from '../utils/lunar';
+import LunarCalendar from './LunarCalendar';
+import PassengerMenu from './PassengerMenu';
 
 export default function HeroSearch() {
   const [activeTab, setActiveTab] = useState<'flight' | 'tour' | 'visa' | 'esim'>('flight');
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
 
-  const [itinerary, setItinerary] = useState<'one-way' | 'round-trip' | 'multi-city'>('round-trip');
+  // Unified Dropdown State
+  const [openDropdown, setOpenDropdown] = useState<'departure' | 'return' | 'passengers' | null>(null);
+
+  // Flight states
+  const [itinerary, setItinerary] = useState<'one-way' | 'round-trip'>('round-trip');
   const [origin, setOrigin] = useState<Airport | null>(null);
   const [destination, setDestination] = useState<Airport | null>(airports.find(a => a.code === 'SGN') || null);
-  
+  const [departureDate, setDepartureDate] = useState('2026-04-08');
+  const [returnDate, setReturnDate] = useState('2026-05-03');
+  const [passengers, setPassengers] = useState({ adt: 1, chd: 0, inf: 0 });
+
+  // Tour/Visa/eSIM states
+  const [searchQuery, setSearchQuery] = useState("");
+
   useEffect(() => {
     async function initGeo() {
       const location = await getUserLocation();
@@ -28,28 +46,15 @@ export default function HeroSearch() {
     initGeo();
   }, []);
 
-  const [departureDate, setDepartureDate] = useState('2026-04-08');
-  const [returnDate, setReturnDate] = useState('2026-05-03');
-  const [showPassengerMenu, setShowPassengerMenu] = useState(false);
-  const [passengers, setPassengers] = useState({ adt: 1, chd: 0, inf: 0 });
-
-  const departureInputRef = useRef<HTMLInputElement>(null);
-  const returnInputRef = useRef<HTMLInputElement>(null);
-
-  const getLunarDate = (dateString: string) => {
-    const date = new Date(dateString);
-    const day = date.getDate();
-    const month = date.getMonth() + 1;
-    return `${day + 5}/${month + 1}`;
-  };
-
   const handleSearch = (e: FormEvent) => {
     e.preventDefault();
-    if (!origin || !destination) return;
+    if (activeTab === 'visa') { navigate('/visa'); return; }
+    if (activeTab === 'esim') { navigate('/esim'); return; }
+    if (activeTab === 'tour') { navigate('/tours'); return; }
 
+    if (!origin || !destination) return;
     setIsLoading(true);
 
-    // Format date from YYYY-MM-DD to DD-MM-YYYY
     const formatDate = (dateStr: string) => {
       const [year, month, day] = dateStr.split('-');
       return `${day}-${month}-${year}`;
@@ -66,11 +71,9 @@ export default function HeroSearch() {
       inf: passengers.inf.toString()
     });
 
-    const redirectUrl = `https://abtrip.vn/flight/searchResult?${params.toString()}`;
-
     setTimeout(() => {
       setIsLoading(false);
-      window.location.href = redirectUrl;
+      window.location.href = `https://abtrip.vn/flight/searchResult?${params.toString()}`;
     }, 600);
   };
 
@@ -81,213 +84,170 @@ export default function HeroSearch() {
     { id: 'esim', label: 'eSIM Quốc tế', icon: Smartphone },
   ] as const;
 
+  const formatDateDisplay = (dateStr: string) => {
+    const [y, m, d] = dateStr.split('-');
+    return `${d}/${m}/${y}`;
+  };
+
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 -mt-24 relative z-30">
+    <div id="search-hub" className="w-full max-w-6xl mx-auto px-4 -mt-20 relative z-30">
       <motion.div 
-        initial={{ opacity: 0, y: 40 }}
+        initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.5, duration: 0.8 }}
-        className="glass rounded-[2rem] p-2 shadow-2xl shadow-blue-900/20 border border-white/40"
+        className="bg-white/95 backdrop-blur-3xl rounded-[3rem] p-1.5 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.2)] border border-white/50"
       >
-        {/* Modern Tab Bar */}
-        <div className="flex flex-wrap gap-2 p-2 mb-2">
+        {/* Tab Selection */}
+        <div className="flex p-1 bg-gray-50/80 rounded-[2.5rem] gap-1">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-3 px-6 py-3.5 rounded-2xl text-sm font-black transition-all duration-300 ${
-                activeTab === tab.id
-                  ? 'bg-abtrip-blue text-white shadow-lg shadow-blue-900/20'
-                  : 'text-gray-500 hover:bg-white/50 hover:text-abtrip-blue'
+              className={`flex-1 relative flex items-center justify-center gap-2 py-3 px-2 rounded-[2rem] transition-all duration-500 group ${
+                activeTab === tab.id ? 'bg-abtrip-blue text-white shadow-xl' : 'text-gray-400 hover:text-abtrip-blue'
               }`}
             >
-              <tab.icon className={`w-5 h-5 ${activeTab === tab.id ? 'text-abtrip-orange' : 'text-gray-400'}`} />
-              {tab.label}
+              <tab.icon className={`w-4 h-4 ${activeTab === tab.id ? 'text-abtrip-orange' : 'group-hover:text-abtrip-orange'}`} />
+              <span className="text-[10px] font-black uppercase tracking-widest hidden sm:block">{tab.label}</span>
+              {activeTab === tab.id && <Sparkles className="w-3 h-3 text-abtrip-orange animate-pulse" />}
             </button>
           ))}
         </div>
 
         {/* Content Area */}
-        <div className="bg-white/60 backdrop-blur-md rounded-[1.8rem] p-6 lg:p-8">
+        <div className="p-4 lg:p-6">
           <form onSubmit={handleSearch}>
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeTab}
-                initial={{ opacity: 0, x: 10 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -10 }}
-                transition={{ duration: 0.3 }}
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.2 }}
+                className="min-h-[80px] flex items-center"
               >
                 {activeTab === 'flight' ? (
-                  <div className="space-y-6">
-                    {/* Trip Type & Options */}
-                    <div className="flex flex-wrap items-center gap-6 pb-2 border-b border-gray-100">
-                      <div className="flex items-center gap-4">
-                        {[
-                          { id: 'one-way', label: 'Một chiều' },
-                          { id: 'round-trip', label: 'Khứ hồi' },
-                          { id: 'multi-city', label: 'Nhiều chặng' }
-                        ].map((type) => (
-                          <label key={type.id} className="flex items-center gap-2 cursor-pointer group">
-                            <input 
-                              type="radio" 
-                              checked={itinerary === type.id} 
-                              onChange={() => setItinerary(type.id as any)}
-                              className="w-4 h-4 accent-abtrip-orange"
-                            />
-                            <span className={`text-xs font-bold uppercase tracking-wider transition-colors ${itinerary === type.id ? 'text-abtrip-blue' : 'text-gray-400 group-hover:text-gray-600'}`}>
-                              {type.label}
-                            </span>
-                          </label>
-                        ))}
+                  <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+                    {/* Origin & Destination */}
+                    <div className="lg:col-span-4 grid grid-cols-12 items-center gap-2 bg-gray-50/50 rounded-2xl p-2 border border-gray-100/50">
+                      <div className="col-span-5">
+                         <span className="text-[8px] font-black text-gray-400 uppercase tracking-widest ml-3 mb-1 block">Từ</span>
+                         <AirportSelect label="" value={origin} onChange={setOrigin} placeholder="Điểm đi" type="origin" />
+                      </div>
+                      <div className="col-span-2 flex justify-center">
+                         <button type="button" onClick={() => { const temp = origin; setOrigin(destination); setDestination(temp); }} className="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center text-abtrip-blue hover:text-abtrip-orange transition-colors"><ArrowRightLeft className="w-4 h-4" /></button>
+                      </div>
+                      <div className="col-span-5 text-right">
+                         <span className="text-[8px] font-black text-gray-400 uppercase tracking-widest mr-3 mb-1 block">Đến</span>
+                         <AirportSelect label="" value={destination} onChange={setDestination} placeholder="Điểm đến" type="destination" />
                       </div>
                     </div>
 
-                    {/* Main Search Row */}
-                    <div className="grid grid-cols-1 lg:grid-cols-10 gap-4">
-                      {/* From/To */}
-                      <div className="lg:col-span-4 grid grid-cols-9 items-center gap-2">
-                        <div className="col-span-4 bg-gray-50/80 rounded-2xl p-4 border border-gray-100 focus-within:border-abtrip-orange focus-within:bg-white transition-all">
-                          <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 leading-none">Khởi hành</div>
-                          <AirportSelect label="" value={origin} onChange={setOrigin} placeholder="Điểm đi" type="origin" />
-                        </div>
-                        
-                        <div className="col-span-1 flex justify-center">
-                          <button type="button" className="w-10 h-10 rounded-full bg-white border border-gray-100 shadow-sm flex items-center justify-center hover:rotate-180 hover:bg-abtrip-orange hover:text-white transition-all duration-500">
-                            <ArrowRightLeft className="w-4 h-4" />
-                          </button>
-                        </div>
-
-                        <div className="col-span-4 bg-gray-50/80 rounded-2xl p-4 border border-gray-100 focus-within:border-abtrip-orange focus-within:bg-white transition-all">
-                          <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 leading-none">Điểm đến</div>
-                          <AirportSelect label="" value={destination} onChange={setDestination} placeholder="Đi điểm" type="destination" />
-                        </div>
-                      </div>
-
-                      {/* Dates */}
-                      <div className="lg:col-span-4 grid grid-cols-2 gap-4">
-                        <div 
-                          className="bg-gray-50/80 rounded-2xl p-4 border border-gray-100 focus-within:border-abtrip-orange focus-within:bg-white transition-all relative cursor-pointer group"
-                          onClick={() => {
-                            try { (departureInputRef.current as any)?.showPicker(); } catch(e) { departureInputRef.current?.focus(); }
-                          }}
-                        >
-                          <div className="flex justify-between items-start mb-1 pointer-events-none">
-                            <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest leading-none group-hover:text-abtrip-orange transition-colors">Ngày đi</div>
-                            <span className="text-[9px] font-bold text-orange-600 bg-orange-50 px-1.5 py-0.5 rounded-md">Âm: {getLunarDate(departureDate)}</span>
+                    {/* Dates & Passengers with CUSTOM DROPDOWNS */}
+                    <div className="lg:col-span-6 grid grid-cols-3 gap-2 h-full">
+                       {/* Departure Date */}
+                       <div className="relative">
+                          <div 
+                            onClick={() => setOpenDropdown(openDropdown === 'departure' ? null : 'departure')}
+                            className={`h-full bg-gray-50/50 rounded-2xl p-3 border border-gray-100/50 cursor-pointer hover:bg-white hover:shadow-md transition-all group ${openDropdown === 'departure' ? 'ring-2 ring-abtrip-orange/20 bg-white shadow-md' : ''}`}
+                          >
+                              <span className="text-[8px] font-black text-gray-400 uppercase tracking-widest block mb-1 group-hover:text-abtrip-orange">Ngày đi</span>
+                              <div className="flex flex-col">
+                                <span className="text-[11px] font-black text-abtrip-blue">{formatDateDisplay(departureDate)}</span>
+                                <span className="text-[8px] font-bold text-gray-400">Âm: {getLunarDate(departureDate)}</span>
+                              </div>
                           </div>
-                          <div className="flex items-center gap-2">
-                            <Calendar className="w-4 h-4 text-abtrip-blue group-hover:text-abtrip-orange transition-colors pointer-events-none" />
-                            <input 
-                              type="date" 
-                              ref={departureInputRef}
-                              value={departureDate} 
-                              onChange={(e) => setDepartureDate(e.target.value)}
-                              className="w-full text-sm font-black text-abtrip-blue bg-transparent outline-none cursor-pointer" 
-                              required
-                            />
-                          </div>
-                        </div>
+                          <AnimatePresence>
+                            {openDropdown === 'departure' && (
+                              <LunarCalendar 
+                                label="Ngày khởi hành"
+                                selectedDate={departureDate} 
+                                onSelect={setDepartureDate} 
+                                onClose={() => setOpenDropdown(null)} 
+                              />
+                            )}
+                          </AnimatePresence>
+                       </div>
 
-                        <div 
-                          className={`bg-gray-50/80 rounded-2xl p-4 border border-gray-100 focus-within:border-abtrip-orange focus-within:bg-white transition-all relative cursor-pointer group ${itinerary === 'one-way' ? 'opacity-40 grayscale pointer-events-none' : ''}`}
-                          onClick={() => {
-                            if (itinerary !== 'one-way') {
-                              try { (returnInputRef.current as any)?.showPicker(); } catch(e) { returnInputRef.current?.focus(); }
-                            }
-                          }}
-                        >
-                          <div className="flex justify-between items-start mb-1 pointer-events-none">
-                            <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest leading-none group-hover:text-abtrip-orange transition-colors">Ngày về</div>
-                            <span className="text-[9px] font-bold text-orange-600 bg-orange-50 px-1.5 py-0.5 rounded-md">Âm: {getLunarDate(returnDate)}</span>
+                       {/* Return Date */}
+                       <div className="relative">
+                          <div 
+                            onClick={() => itinerary === 'round-trip' && setOpenDropdown(openDropdown === 'return' ? null : 'return')}
+                            className={`h-full bg-gray-50/50 rounded-2xl p-3 border border-gray-100/50 cursor-pointer hover:bg-white hover:shadow-md transition-all group ${itinerary === 'one-way' ? 'opacity-20 pointer-events-none' : ''} ${openDropdown === 'return' ? 'ring-2 ring-abtrip-orange/20 bg-white shadow-md' : ''}`}
+                          >
+                              <span className="text-[8px] font-black text-gray-400 uppercase tracking-widest block mb-1 group-hover:text-abtrip-orange">Ngày về</span>
+                              <div className="flex flex-col">
+                                <span className="text-[11px] font-black text-abtrip-blue">{itinerary === 'round-trip' ? formatDateDisplay(returnDate) : "--/--/--"}</span>
+                                <span className="text-[8px] font-bold text-gray-400">Âm: {itinerary === 'round-trip' ? getLunarDate(returnDate) : "--/--"}</span>
+                              </div>
                           </div>
-                          <div className="flex items-center gap-2">
-                            <Calendar className="w-4 h-4 text-abtrip-blue group-hover:text-abtrip-orange transition-colors pointer-events-none" />
-                            <input 
-                              type="date" 
-                              ref={returnInputRef}
-                              value={returnDate} 
-                              disabled={itinerary === 'one-way'}
-                              onChange={(e) => setReturnDate(e.target.value)}
-                              className="w-full text-sm font-black text-abtrip-blue bg-transparent outline-none cursor-pointer" 
-                            />
-                          </div>
-                        </div>
-                      </div>
+                          <AnimatePresence>
+                            {openDropdown === 'return' && (
+                              <LunarCalendar 
+                                label="Ngày về (Khứ hồi)"
+                                selectedDate={returnDate} 
+                                onSelect={setReturnDate} 
+                                onClose={() => setOpenDropdown(null)} 
+                              />
+                            )}
+                          </AnimatePresence>
+                       </div>
 
-                      {/* Passengers & CTA */}
-                      <div className="lg:col-span-2 flex flex-col sm:flex-row lg:flex-col gap-4">
-                        <div 
-                          className="flex-grow bg-gray-50/80 rounded-2xl p-4 border border-gray-100 cursor-pointer hover:bg-white hover:border-abtrip-orange transition-all relative"
-                          onClick={() => setShowPassengerMenu(!showPassengerMenu)}
-                        >
-                          <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 leading-none">Hành khách</div>
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-2">
-                              <Users className="w-4 h-4 text-abtrip-blue" />
-                              <span className="text-sm font-black text-abtrip-blue">{passengers.adt + passengers.chd + passengers.inf} Khách</span>
-                            </div>
-                            <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${showPassengerMenu ? 'rotate-180' : ''}`} />
+                       {/* Passengers */}
+                       <div className="relative">
+                          <div 
+                            className={`h-full bg-gray-50/50 rounded-2xl p-3 border border-gray-100/50 cursor-pointer hover:bg-white hover:shadow-md transition-all group ${openDropdown === 'passengers' ? 'ring-2 ring-abtrip-orange/20 bg-white shadow-md' : ''}`}
+                            onClick={() => setOpenDropdown(openDropdown === 'passengers' ? null : 'passengers')}
+                          >
+                              <span className="text-[8px] font-black text-gray-400 uppercase tracking-widest block mb-1 group-hover:text-abtrip-orange">Khách</span>
+                              <div className="flex items-center justify-between text-abtrip-blue text-[11px] font-black h-fit mt-1">
+                                 {passengers.adt + passengers.chd + passengers.inf} Pax <ChevronDown className={`w-3 h-3 transition-transform ${openDropdown === 'passengers' ? 'rotate-180' : ''}`} />
+                              </div>
                           </div>
-
-                          {showPassengerMenu && (
-                            <motion.div 
-                              initial={{ opacity: 0, y: 10 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              className="absolute top-full left-0 right-0 mt-2 bg-white rounded-2xl shadow-2xl p-4 z-50 border border-gray-100"
-                            >
-                              {[
-                                { label: 'Người lớn', key: 'adt', desc: '12+ tuổi' },
-                                { label: 'Trẻ em', key: 'chd', desc: '2-12 tuổi' },
-                                { label: 'Em bé', key: 'inf', desc: '0-2 tuổi' }
-                              ].map(item => (
-                                <div key={item.key} className="flex items-center justify-between py-2 border-b border-gray-50 last:border-0" onClick={(e) => e.stopPropagation()}>
-                                  <div>
-                                    <div className="text-xs font-black text-abtrip-blue">{item.label}</div>
-                                    <div className="text-[10px] text-gray-400 font-bold">{item.desc}</div>
-                                  </div>
-                                  <div className="flex items-center gap-3">
-                                    <button type="button" onClick={() => setPassengers({...passengers, [item.key]: Math.max(0, passengers[item.key as keyof typeof passengers] - 1)})} className="w-6 h-6 rounded-lg bg-gray-100 flex items-center justify-center text-xs font-black hover:bg-abtrip-orange hover:text-white">-</button>
-                                    <span className="text-xs font-black w-4 text-center">{passengers[item.key as keyof typeof passengers]}</span>
-                                    <button type="button" onClick={() => setPassengers({...passengers, [item.key]: passengers[item.key as keyof typeof passengers] + 1})} className="w-6 h-6 rounded-lg bg-gray-100 flex items-center justify-center text-xs font-black hover:bg-abtrip-orange hover:text-white">+</button>
-                                  </div>
-                                </div>
-                              ))}
-                            </motion.div>
-                          )}
-                        </div>
-                      </div>
+                          <AnimatePresence>
+                            {openDropdown === 'passengers' && (
+                              <PassengerMenu 
+                                passengers={passengers} 
+                                onChange={setPassengers} 
+                                onClose={() => setOpenDropdown(null)} 
+                              />
+                            )}
+                          </AnimatePresence>
+                       </div>
                     </div>
 
-                    <div className="flex justify-end pt-2">
-                       <button 
-                         type="submit" 
-                         disabled={isLoading}
-                         className="w-full lg:w-auto px-12 py-5 bg-abtrip-blue hover:bg-black text-white font-black rounded-2xl transition-all shadow-xl shadow-blue-900/20 flex items-center justify-center gap-3 active:scale-95 disabled:opacity-50"
-                       >
-                         {isLoading ? (
-                           <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                         ) : (
-                           <>
-                             <Search className="w-6 h-6 text-abtrip-orange" />
-                             TÌM KIẾM HÀNH TRÌNH
-                           </>
-                         )}
+                    {/* Submit */}
+                    <div className="lg:col-span-2 h-full">
+                       <button type="submit" className="w-full h-[60px] bg-abtrip-orange hover:bg-orange-600 text-white font-black rounded-2xl transition-all shadow-lg flex items-center justify-center gap-2 uppercase text-[10px] tracking-widest group">
+                          {isLoading ? "..." : "TÌM KIẾM"} <Rocket className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                        </button>
                     </div>
                   </div>
                 ) : (
-                  <div className="py-20 text-center">
-                    <div className="inline-flex p-4 rounded-full bg-orange-50 mb-6">
-                      {(() => {
-                        const TabIcon = tabs.find(t => t.id === activeTab)?.icon || Plane;
-                        return <TabIcon className="w-10 h-10 text-abtrip-orange" />;
-                      })()}
+                  <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+                    <div className="lg:col-span-7 bg-gray-50/50 rounded-2xl p-3 border border-gray-100/50 flex items-center gap-4 hover:bg-white hover:shadow-md transition-all group cursor-text" onClick={(e) => (e.currentTarget.querySelector('input') as HTMLInputElement)?.focus()}>
+                       <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-abtrip-orange shadow-sm group-hover:scale-110 transition-transform">
+                          {activeTab === 'tour' && <Globe className="w-5 h-5" />}
+                          {activeTab === 'visa' && <Fingerprint className="w-5 h-5" />}
+                          {activeTab === 'esim' && <Smartphone className="w-5 h-5" />}
+                       </div>
+                       <div className="flex-1">
+                          <span className="text-[8px] font-black text-gray-400 uppercase tracking-widest block mb-1 group-hover:text-abtrip-orange">Bạn muốn khám phá đâu?</span>
+                          <input 
+                            type="text" 
+                            placeholder={activeTab === 'tour' ? "Nhập điểm đến (Thái Lan, Hàn Quốc...)" : "Nhập quốc gia cần tư vấn..."}
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            className="w-full bg-transparent outline-none text-[13px] font-black text-abtrip-blue placeholder:text-gray-300"
+                          />
+                       </div>
                     </div>
-                    <h3 className="text-2xl font-black text-abtrip-blue mb-2">Đang hoàn thiện dịch vụ</h3>
-                    <p className="text-gray-500 max-w-md mx-auto">
-                      Dịch vụ {tabs.find(t => t.id === activeTab)?.label} đang được cập nhật dữ liệu thời gian thực. Vui lòng quay lại sau ít phút hoặc liên hệ hotline để được hỗ trợ.
-                    </p>
+                    <div className="lg:col-span-3 h-full flex flex-col justify-center px-4">
+                       <span className="text-[10px] font-black text-abtrip-blue uppercase tracking-tighter">Hỗ trợ chuyên sâu</span>
+                       <span className="text-[9px] text-gray-400 font-bold uppercase tracking-widest leading-none">Minh bạch - Đúng quy định</span>
+                    </div>
+                    <button type="submit" className="lg:col-span-2 h-full bg-abtrip-blue hover:bg-gray-950 text-white font-black rounded-2xl transition-all shadow-xl py-4 uppercase text-[10px] tracking-widest group">
+                       TƯ VẤN NGAY <ArrowRight className="w-3 h-3 inline-block ml-1 group-hover:translate-x-1 transition-transform" />
+                    </button>
                   </div>
                 )}
               </motion.div>
